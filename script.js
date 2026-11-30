@@ -884,3 +884,4 @@ async function iniciarSistema() {
 }
 
 iniciarSistema();
+banco.rpc("nova_eleicao")
