@@ -21,59 +21,130 @@
   <main class="conteudo">
     <details class="administracao">
       <summary>Área administrativa</summary>
+
       <div class="admin-conteudo">
         <div class="admin-login">
           <div>
             <label for="emailAdmin">E-mail Administrativo</label>
-            <input id="emailAdmin" type="email" autocomplete="username" value="00001107554457sp@al.educacao.sp.gov.br" placeholder="E-mail">
+            <input
+              id="emailAdmin"
+              type="email"
+              autocomplete="username"
+              value="00001107554457sp@al.educacao.sp.gov.br"
+              placeholder="E-mail"
+            >
           </div>
+
           <div>
             <label for="senhaAdmin">Senha Administrativa</label>
-            <input id="senhaAdmin" type="password" autocomplete="current-password" placeholder="Senha">
+            <input
+              id="senhaAdmin"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Senha"
+            >
           </div>
-          <button id="btnRecuperarSenha" class="botao secundario" type="button">Esqueci minha senha</button>
+
+          <button id="btnRecuperarSenha" class="botao secundario" type="button">
+            Esqueci minha senha
+          </button>
+
           <div id="formularioNovaSenha" hidden>
             <label for="campoNovaSenha">Nova senha</label>
-            <input id="campoNovaSenha" type="password" autocomplete="new-password" minlength="6" placeholder="Digite a nova senha">
+            <input
+              id="campoNovaSenha"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Digite a nova senha"
+            >
+
             <label for="campoConfirmarSenha">Confirmar nova senha</label>
-            <input id="campoConfirmarSenha" type="password" autocomplete="new-password" minlength="6" placeholder="Digite novamente">
-            <button id="btnSalvarNovaSenha" class="botao principal" type="button">Salvar nova senha</button>
+            <input
+              id="campoConfirmarSenha"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Digite novamente"
+            >
+
+            <button id="btnSalvarNovaSenha" class="botao principal" type="button">
+              Salvar nova senha
+            </button>
           </div>
+
           <div class="acoes admin-acoes">
-            <button id="btnLogin" class="botao principal">Entrar</button>
-            <button id="btnLogout" class="botao secundario" hidden>Sair</button>
+            <button id="btnLogin" class="botao principal" type="button">
+              Entrar
+            </button>
+
+            <button id="btnLogout" class="botao secundario" type="button" hidden>
+              Sair
+            </button>
           </div>
         </div>
 
-        <p id="mensagemAdmin" class="mensagem" role="status" aria-live="polite"></p>
+        <p
+          id="mensagemAdmin"
+          class="mensagem"
+          role="status"
+          aria-live="polite"
+        ></p>
 
         <div id="controlesAdmin" hidden>
-          <p id="estadoAdmin"></p>
+          <p id="estadoAdmin">Administrador autenticado.</p>
+
           <div class="acoes">
-            <button id="btnIniciarUrna" class="botao confirmar">
+            <button
+              id="btnIniciarUrna"
+              class="botao confirmar"
+              type="button"
+            >
               Iniciar urna neste computador
             </button>
-            <button id="btnEncerrar" class="botao corrigir">
+
+            <button
+              id="btnEncerrar"
+              class="botao corrigir"
+              type="button"
+            >
               Encerrar eleição
             </button>
-            <button id="btnNovaEleicao" class="botao principal" type="button">
+
+            <button
+              id="btnNovaEleicao"
+              class="botao principal"
+              type="button"
+            >
               🆕 Nova eleição
             </button>
           </div>
+
+          <p class="mensagem">
+            Para iniciar outra eleição, encerre a eleição atual e depois clique em Nova eleição.
+          </p>
         </div>
       </div>
     </details>
 
     <nav class="abas" aria-label="Navegação principal">
-      <button id="abaVotacao" class="aba ativa"><span>01</span> Votação</button>
-      <button id="abaResultados" class="aba"><span>02</span> Resultados</button>
+      <button id="abaVotacao" class="aba ativa" type="button">
+        <span>01</span> Votação
+      </button>
+
+      <button id="abaResultados" class="aba" type="button">
+        <span>02</span> Resultados
+      </button>
     </nav>
 
     <section id="telaVotacao" class="layout-votacao">
       <section id="urnaBloqueada" class="painel bloqueio">
         <div class="icone">🔒</div>
         <h2>Urna bloqueada</h2>
-        <p>A votação ainda não foi autorizada neste computador. O responsável deve entrar na área administrativa e iniciar a urna.</p>
+        <p>
+          A votação ainda não foi autorizada neste computador.
+          O responsável deve entrar na área administrativa e iniciar a urna.
+        </p>
       </section>
 
       <section id="urnaAtiva" hidden>
@@ -81,51 +152,100 @@
           <span class="etapa">ETAPA 1</span>
           <h2>Identificação do eleitor</h2>
           <p>Digite seu Registro do Aluno (RA) para começar.</p>
+
           <label for="campoRA">Registro do Aluno (RA)</label>
-          <input id="campoRA" type="text" autocomplete="off" placeholder="Digite seu RA">
-          <button id="btnIniciarVoto" class="botao principal botao-grande">Iniciar votação</button>
+          <input
+            id="campoRA"
+            type="text"
+            autocomplete="off"
+            placeholder="Digite seu RA"
+          >
+
+          <button id="btnIniciarVoto" class="botao principal botao-grande" type="button">
+            Iniciar votação
+          </button>
+
           <p id="mensagemIdentificacao" class="mensagem" role="status"></p>
         </section>
 
         <section id="telaUrna" class="painel tela-urna" hidden>
           <span class="etapa">ETAPA 2</span>
           <h2>Escolha sua chapa</h2>
+
           <div class="visor">
             <p>Número da chapa</p>
             <div id="numeroDigitado" class="numero">__</div>
             <h3 id="nomeChapa">Aguardando escolha</h3>
             <p id="detalhesChapa" class="detalhes"></p>
           </div>
+
           <div class="area-teclado">
             <div class="teclado">
-              <button class="tecla" data-numero="1">1</button><button class="tecla" data-numero="2">2</button><button class="tecla" data-numero="3">3</button>
-              <button class="tecla" data-numero="4">4</button><button class="tecla" data-numero="5">5</button><button class="tecla" data-numero="6">6</button>
-              <button class="tecla" data-numero="7">7</button><button class="tecla" data-numero="8">8</button><button class="tecla" data-numero="9">9</button>
-              <span></span><button class="tecla" data-numero="0">0</button><span></span>
+              <button class="tecla" data-numero="1" type="button">1</button>
+              <button class="tecla" data-numero="2" type="button">2</button>
+              <button class="tecla" data-numero="3" type="button">3</button>
+
+              <button class="tecla" data-numero="4" type="button">4</button>
+              <button class="tecla" data-numero="5" type="button">5</button>
+              <button class="tecla" data-numero="6" type="button">6</button>
+
+              <button class="tecla" data-numero="7" type="button">7</button>
+              <button class="tecla" data-numero="8" type="button">8</button>
+              <button class="tecla" data-numero="9" type="button">9</button>
+
+              <span></span>
+              <button class="tecla" data-numero="0" type="button">0</button>
+              <span></span>
             </div>
+
             <div class="acoes-voto">
-              <button id="btnBranco" class="botao secundario">BRANCO</button>
-              <button id="btnCorrige" class="botao corrigir">CORRIGE</button>
-              <button id="btnConfirma" class="botao confirmar">CONFIRMA</button>
+              <button id="btnBranco" class="botao secundario" type="button">
+                BRANCO
+              </button>
+
+              <button id="btnCorrige" class="botao corrigir" type="button">
+                CORRIGE
+              </button>
+
+              <button id="btnConfirma" class="botao confirmar" type="button">
+                CONFIRMA
+              </button>
             </div>
           </div>
+
           <p id="mensagemVoto" class="mensagem" role="status" aria-live="polite"></p>
-          <button id="btnOutroEleitor" class="botao secundario botao-grande" type="button" hidden>Voltar para identificação / outro eleitor</button>
+
+          <button
+            id="btnOutroEleitor"
+            class="botao secundario botao-grande"
+            type="button"
+            hidden
+          >
+            Voltar para identificação / outro eleitor
+          </button>
         </section>
 
         <section id="telaFinal" class="painel tela-final" hidden>
           <div class="sucesso">✓</div>
           <h2>Voto registrado!</h2>
           <p>Obrigado por participar da eleição.</p>
-          <button id="btnProximo" class="botao principal botao-grande">Próximo eleitor</button>
+
+          <button id="btnProximo" class="botao principal botao-grande" type="button">
+            Próximo eleitor
+          </button>
         </section>
       </section>
 
       <section class="painel painel-chapas">
         <span class="etapa">INFORMAÇÕES</span>
         <h2>Chapas cadastradas</h2>
-        <p class="descricao">Conheça as chapas participantes antes de votar.</p>
-        <div id="listaChapasPublicas"><p>Carregando chapas...</p></div>
+        <p class="descricao">
+          Conheça as chapas participantes antes de votar.
+        </p>
+
+        <div id="listaChapasPublicas">
+          <p>Carregando chapas...</p>
+        </div>
       </section>
     </section>
 
@@ -133,21 +253,43 @@
       <section class="painel resultados-intro">
         <span class="etapa">APURAÇÃO</span>
         <h2>Resultados da eleição</h2>
-        <p>A apuração será disponibilizada depois do encerramento da votação.</p>
-        <button id="btnConsultarResultados" class="botao principal">Consultar resultados</button>
-        <p id="mensagemResultados" class="mensagem" role="status" aria-live="polite"></p>
+        <p>
+          A apuração será disponibilizada depois do encerramento da votação.
+        </p>
+
+        <button id="btnConsultarResultados" class="botao principal" type="button">
+          Consultar resultados
+        </button>
+
+        <p
+          id="mensagemResultados"
+          class="mensagem"
+          role="status"
+          aria-live="polite"
+        ></p>
       </section>
+
       <section id="painelResultados" class="painel" hidden>
         <div class="resumo">
-          <article class="cartao"><p>Total de votos</p><strong id="totalVotos">0</strong></article>
-          <article class="cartao"><p>Votos em branco</p><strong id="totalBrancos">0</strong></article>
+          <article class="cartao">
+            <p>Total de votos</p>
+            <strong id="totalVotos">0</strong>
+          </article>
+
+          <article class="cartao">
+            <p>Votos em branco</p>
+            <strong id="totalBrancos">0</strong>
+          </article>
         </div>
+
         <h3>Resultado por chapa</h3>
         <div id="listaResultados"></div>
       </section>
     </section>
   </main>
 
-  <footer class="rodape">Sistema de votação eletrônica escolar · Projeto de TCC</footer>
+  <footer class="rodape">
+    Sistema de votação eletrônica escolar · Projeto de TCC
+  </footer>
 </body>
 </html>
