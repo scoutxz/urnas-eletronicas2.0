@@ -1,10 +1,8 @@
 
 // 1. CONFIGURACAO DO SUPABASE
-// A URL deve ser a URL principal do projeto, sem /rest/v1/ ou /auth/v1/.
 const SUPABASE_URL_ORIGINAL = "https://htlymbnrspspbwtzamhx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_d-HEoBcOYXnLBUoP7wazdA_cW-4uIg_";
 
-// Normaliza a URL para evitar caminhos duplicados ou barras extras.
 const SUPABASE_URL = SUPABASE_URL_ORIGINAL
   .trim()
   .replace(/\/(rest\/v1|auth\/v1)\/?$/i, "")
@@ -64,6 +62,7 @@ const estadoAdmin = $("estadoAdmin");
 
 const btnIniciarUrna = $("btnIniciarUrna");
 const btnEncerrar = $("btnEncerrar");
+const btnNovaEleicao = $("btnNovaEleicao");
 
 const abaVotacao = $("abaVotacao");
 const abaResultados = $("abaResultados");
@@ -212,19 +211,26 @@ const btnSalvarNovaSenha = $("btnSalvarNovaSenha");
 
 btnRecuperarSenha.addEventListener("click", async () => {
   const email = emailAdmin.value.trim();
+
   if (!email) {
     mensagem(mensagemAdmin, "Digite seu e-mail administrativo antes de solicitar a recuperação.", "erro");
     return;
   }
+
   btnRecuperarSenha.disabled = true;
+
   try {
     const { error } = await banco.auth.resetPasswordForEmail(email, {
       redirectTo: window.location.origin + window.location.pathname
     });
+
     if (error) throw error;
+
     mensagem(mensagemAdmin, "Enviamos um link de recuperação para seu e-mail. Abra o link neste mesmo site.", "sucesso");
+
   } catch (e) {
     mensagem(mensagemAdmin, e.message || "Não foi possível enviar o e-mail de recuperação.", "erro");
+
   } finally {
     btnRecuperarSenha.disabled = false;
   }
@@ -233,26 +239,36 @@ btnRecuperarSenha.addEventListener("click", async () => {
 btnSalvarNovaSenha.addEventListener("click", async () => {
   const nova = campoNovaSenha.value;
   const confirmar = campoConfirmarSenha.value;
+
   if (nova.length < 6) {
     mensagem(mensagemAdmin, "A nova senha precisa ter pelo menos 6 caracteres.", "erro");
     return;
   }
+
   if (nova !== confirmar) {
     mensagem(mensagemAdmin, "As senhas não coincidem.", "erro");
     return;
   }
+
   btnSalvarNovaSenha.disabled = true;
+
   try {
     const { error } = await banco.auth.updateUser({ password: nova });
+
     if (error) throw error;
+
     campoNovaSenha.value = "";
     campoConfirmarSenha.value = "";
     formularioNovaSenha.hidden = true;
+
     mensagem(mensagemAdmin, "Senha alterada! Agora você pode entrar com a nova senha.", "sucesso");
+
     await banco.auth.signOut();
     await atualizarAutenticacao();
+
   } catch (e) {
     mensagem(mensagemAdmin, e.message || "Não foi possível alterar a senha. Solicite um novo link.", "erro");
+
   } finally {
     btnSalvarNovaSenha.disabled = false;
   }
@@ -263,6 +279,7 @@ banco.auth.onAuthStateChange((evento) => {
     formularioNovaSenha.hidden = false;
     mensagem(mensagemAdmin, "Link validado. Digite sua nova senha abaixo.", "sucesso");
   }
+
   setTimeout(() => atualizarAutenticacao(), 0);
 });
 
@@ -400,6 +417,59 @@ async function encerrarVotacao() {
   }
 }
 
+// 7.1. NOVA ELEICAO
+btnNovaEleicao.addEventListener("click", iniciarNovaEleicao);
+
+async function iniciarNovaEleicao() {
+  const confirmado = confirm(
+    "ATENÇÃO!\n\n" +
+    "Deseja realmente preparar uma nova eleição?\n\n" +
+    "Os resultados anteriores precisam ser arquivados antes da reinicialização dos votos.\n\n" +
+    "Confirme somente se a eleição anterior já foi encerrada e os resultados estão preservados."
+  );
+
+  if (!confirmado) return;
+
+  btnNovaEleicao.disabled = true;
+
+  try {
+    const { error } = await banco.rpc("nova_eleicao");
+
+    if (error) throw error;
+
+    tokenSessao = null;
+    localStorage.removeItem("urna_session_token");
+
+    atualizarUrna(false);
+
+    painelResultados.hidden = true;
+    listaResultados.replaceChildren();
+
+    mensagem(mensagemResultados, "");
+
+    estadoAdmin.textContent =
+      "Nova eleição preparada. Inicie a urna neste computador.";
+
+    mensagem(
+      mensagemAdmin,
+      "Nova eleição preparada com sucesso!",
+      "sucesso"
+    );
+
+  } catch (e) {
+    console.error("Erro ao iniciar nova eleição:", e);
+
+    mensagem(
+      mensagemAdmin,
+      "Não foi possível iniciar uma nova eleição: " + e.message,
+      "erro"
+    );
+
+  } finally {
+    btnNovaEleicao.disabled = false;
+  }
+}
+
 // 8. CHAPAS PUBLICAS
 async function carregarChapasPublicas() {
   const { data, error } = await banco
@@ -422,10 +492,7 @@ async function carregarChapasPublicas() {
   }
 
   if (!data.length) {
-    mensagem(
-      listaChapasPublicas,
-      "Nenhuma chapa cadastrada até o momento."
-    );
+    mensagem(listaChapasPublicas, "Nenhuma chapa cadastrada até o momento.");
     return;
   }
 
@@ -457,11 +524,7 @@ function iniciarVoto() {
   const ra = campoRA.value.trim();
 
   if (!ra) {
-    mensagem(
-      mensagemIdentificacao,
-      "Informe o RA do eleitor.",
-      "erro"
-    );
+    mensagem(mensagemIdentificacao, "Informe o RA do eleitor.", "erro");
     return;
   }
 
@@ -600,9 +663,7 @@ async function confirmarVoto() {
     if (!(await validarSessao())) {
       atualizarUrna(false);
 
-      throw new Error(
-        "A sessão da urna não está mais autorizada."
-      );
+      throw new Error("A sessão da urna não está mais autorizada.");
     }
 
     const { error } = await banco.rpc(
@@ -753,11 +814,7 @@ async function carregarResultados() {
 
   painelResultados.hidden = false;
 
-  mensagem(
-    mensagemResultados,
-    "Apuração carregada.",
-    "sucesso"
-  );
+  mensagem(mensagemResultados, "Apuração carregada.", "sucesso");
 }
 
 function criarResultado(titulo, quantidade, percentual) {
