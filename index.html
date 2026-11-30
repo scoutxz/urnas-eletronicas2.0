@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,8 +23,14 @@
       <summary>Área administrativa</summary>
       <div class="admin-conteudo">
         <div class="admin-login">
-          <div><label for="emailAdmin">E-mail Administrativo</label><input id="emailAdmin" type="email" autocomplete="username" value="00001107554457sp@al.educacao.sp.gov.br" placeholder="E-mail"></div>
-          <div><label for="senhaAdmin">Senha Administrativa</label><input id="senhaAdmin" type="password" autocomplete="current-password" placeholder="Senha"></div>
+          <div>
+            <label for="emailAdmin">E-mail Administrativo</label>
+            <input id="emailAdmin" type="email" autocomplete="username" value="00001107554457sp@al.educacao.sp.gov.br" placeholder="E-mail">
+          </div>
+          <div>
+            <label for="senhaAdmin">Senha Administrativa</label>
+            <input id="senhaAdmin" type="password" autocomplete="current-password" placeholder="Senha">
+          </div>
           <button id="btnRecuperarSenha" class="botao secundario" type="button">Esqueci minha senha</button>
           <div id="formularioNovaSenha" hidden>
             <label for="campoNovaSenha">Nova senha</label>
@@ -37,12 +44,21 @@
             <button id="btnLogout" class="botao secundario" hidden>Sair</button>
           </div>
         </div>
+
         <p id="mensagemAdmin" class="mensagem" role="status" aria-live="polite"></p>
+
         <div id="controlesAdmin" hidden>
           <p id="estadoAdmin"></p>
           <div class="acoes">
-            <button id="btnIniciarUrna" class="botao confirmar">Iniciar urna neste computador</button>
-            <button id="btnEncerrar" class="botao corrigir">Encerrar eleição</button>
+            <button id="btnIniciarUrna" class="botao confirmar">
+              Iniciar urna neste computador
+            </button>
+            <button id="btnEncerrar" class="botao corrigir">
+              Encerrar eleição
+            </button>
+            <button id="btnNovaEleicao" class="botao principal" type="button">
+              🆕 Nova eleição
+            </button>
           </div>
         </div>
       </div>
@@ -98,7 +114,8 @@
         </section>
 
         <section id="telaFinal" class="painel tela-final" hidden>
-          <div class="sucesso">✓</div><h2>Voto registrado!</h2>
+          <div class="sucesso">✓</div>
+          <h2>Voto registrado!</h2>
           <p>Obrigado por participar da eleição.</p>
           <button id="btnProximo" class="botao principal botao-grande">Próximo eleitor</button>
         </section>
@@ -114,7 +131,8 @@
 
     <section id="telaResultados" hidden>
       <section class="painel resultados-intro">
-        <span class="etapa">APURAÇÃO</span><h2>Resultados da eleição</h2>
+        <span class="etapa">APURAÇÃO</span>
+        <h2>Resultados da eleição</h2>
         <p>A apuração será disponibilizada depois do encerramento da votação.</p>
         <button id="btnConsultarResultados" class="botao principal">Consultar resultados</button>
         <p id="mensagemResultados" class="mensagem" role="status" aria-live="polite"></p>
@@ -124,10 +142,12 @@
           <article class="cartao"><p>Total de votos</p><strong id="totalVotos">0</strong></article>
           <article class="cartao"><p>Votos em branco</p><strong id="totalBrancos">0</strong></article>
         </div>
-        <h3>Resultado por chapa</h3><div id="listaResultados"></div>
+        <h3>Resultado por chapa</h3>
+        <div id="listaResultados"></div>
       </section>
     </section>
   </main>
+
   <footer class="rodape">Sistema de votação eletrônica escolar · Projeto de TCC</footer>
 </body>
 </html>
